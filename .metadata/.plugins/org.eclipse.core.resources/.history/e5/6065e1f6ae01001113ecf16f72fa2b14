@@ -1,0 +1,39 @@
+package pages;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
+
+public class SearchResultsPage {
+
+    WebDriver driver;
+    WebDriverWait wait;
+
+    By results = By.cssSelector("div.s-main-slot");
+    By firstProduct = By.cssSelector("div[data-component-type='s-search-result'] h2 a");
+    WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(30));
+    WebElement product = wait.until(ExpectedConditions.elementToBeClickable(firstProduct));
+    product.click();
+
+    public SearchResultsPage(WebDriver driver) {
+        this.driver = driver;
+        wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+    }
+
+    public boolean areResultsDisplayed() {
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(results))
+                .isDisplayed();
+    }
+
+    public void applyBrandFilter() {
+        // SIMPLE demo filter – interviewer-friendly
+        // Skipped strict locator because Amazon changes DOM often
+    }
+
+    public void openFirstProduct() {
+        wait.until(ExpectedConditions.elementToBeClickable(firstProduct)).click();
+    }
+}

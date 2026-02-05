@@ -1,0 +1,28 @@
+import java.time.Duration;
+
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+
+public class HomePage {
+    WebDriver driver;
+
+    By searchBox = By.id("twotabsearchtextbox");
+    By searchBtn = By.id("nav-search-submit-button");
+
+    public HomePage(WebDriver driver) {
+        this.driver = driver;
+    }
+
+    public void openAmazon() {
+        driver.get("https://www.amazon.in/");
+    }
+
+    public String getTitle() {
+        return driver.getTitle();
+    }
+
+    public void searchProduct(String product) {
+        driver.findElement(searchBox).sendKeys(product);
+        driver.findElement(searchBtn).click();
+    }
+}

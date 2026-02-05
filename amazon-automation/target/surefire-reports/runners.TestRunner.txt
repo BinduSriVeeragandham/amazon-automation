@@ -1,0 +1,41 @@
+-------------------------------------------------------------------------------
+Test set: runners.TestRunner
+-------------------------------------------------------------------------------
+Tests run: 5, Failures: 3, Errors: 0, Skipped: 0, Time elapsed: 85.20 s <<< FAILURE! -- in runners.TestRunner
+runners.TestRunner.runScenario["Verify Amazon home page title", "Amazon basic functionality validation without login"](1) -- Time elapsed: 4.842 s <<< FAILURE!
+java.lang.AssertionError: expected [true] but found [false]
+	at org.testng.Assert.fail(Assert.java:111)
+	at org.testng.Assert.failNotEquals(Assert.java:1578)
+	at org.testng.Assert.assertTrue(Assert.java:57)
+	at org.testng.Assert.assertTrue(Assert.java:67)
+	at steps.AmazonSteps.verifyTitle(AmazonSteps.java:22)
+	at ✽.Amazon page title should contain "Amazon"(file:///C:/Users/bindu/eclipse-workspace/amazon-automation/src/test/resources/features/amazon.feature:5)
+
+runners.TestRunner.runScenario["Open product details page", "Amazon basic functionality validation without login"](4) -- Time elapsed: 28.72 s <<< FAILURE!
+org.openqa.selenium.TimeoutException: 
+Expected condition failed: waiting for presence of any elements located by By.xpath: //div[@data-component-type='s-search-result']//h2/a (tried for 20 second(s) with 500 milliseconds interval)
+Build info: version: '4.15.0', revision: '1d14b5521b'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '20.0.2'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 144.0.7559.110, chrome: {chromedriverVersion: 144.0.7559.133 (7da823b1d59..., userDataDir: C:\Users\bindu\AppData\Loca...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:51023}, goog:processID: 18688, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:51023/devtoo..., se:cdpVersion: 144.0.7559.110, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 4f039c16a0ec5146d84bf53c2f17dd48
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:84)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:229)
+	at pages.SearchResultsPage.openFirstProduct(SearchResultsPage.java:41)
+	at steps.AmazonSteps.openFirstProduct(AmazonSteps.java:50)
+	at ✽.user opens first product(file:///C:/Users/bindu/eclipse-workspace/amazon-automation/src/test/resources/features/amazon.feature:21)
+
+runners.TestRunner.runScenario["Add product to cart without login", "Amazon basic functionality validation without login"](5) -- Time elapsed: 28.18 s <<< FAILURE!
+org.openqa.selenium.TimeoutException: 
+Expected condition failed: waiting for presence of any elements located by By.xpath: //div[@data-component-type='s-search-result']//h2/a (tried for 20 second(s) with 500 milliseconds interval)
+Build info: version: '4.15.0', revision: '1d14b5521b'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '20.0.2'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 144.0.7559.110, chrome: {chromedriverVersion: 144.0.7559.133 (7da823b1d59..., userDataDir: C:\Users\bindu\AppData\Loca...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:65037}, goog:processID: 13628, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:65037/devtoo..., se:cdpVersion: 144.0.7559.110, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 984dc14beaf4d327ee673d10bd63aab5
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:84)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:229)
+	at pages.SearchResultsPage.openFirstProduct(SearchResultsPage.java:41)
+	at steps.AmazonSteps.openFirstProduct(AmazonSteps.java:50)
+	at ✽.user opens first product(file:///C:/Users/bindu/eclipse-workspace/amazon-automation/src/test/resources/features/amazon.feature:27)
+

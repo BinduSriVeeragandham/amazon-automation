@@ -1,0 +1,42 @@
+package pages;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
+
+public class SearchResultsPage {
+
+    WebDriver driver;
+    WebDriverWait wait;
+
+    // Locators
+    By results = By.cssSelector("div.s-main-slot");
+    By firstProduct = By.cssSelector("div[data-component-type='s-search-result'] h2 a");
+
+    // Constructor
+    public SearchResultsPage(WebDriver driver) {
+        this.driver = driver;
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(30));
+    }
+
+    // Check if search results are displayed
+    public boolean areResultsDisplayed() {
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(results)).isDisplayed();
+    }
+
+    // Open first product from search results
+    public void openFirstProduct() {
+        WebElement product = wait.until(ExpectedConditions.elementToBeClickable(firstProduct));
+        product.click();
+    }
+
+    // Apply a brand filter (dummy/demo method)
+    public void applyBrandFilter() {
+        // For demonstration only. Real filter may need dynamic locators.
+        // Example: click on first available brand checkbox
+    }
+}

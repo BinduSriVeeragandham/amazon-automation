@@ -1,0 +1,43 @@
+package pages;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
+
+public class HomePage {
+
+    WebDriver driver;
+    WebDriverWait wait;
+
+    By searchBox = By.id("twotabsearchtextbox");
+    By searchButton = By.id("nav-search-submit-button");
+ // Old selector
+ // By firstProduct = By.cssSelector("div.s-main-slot div[data-index='1'] h2 a");
+
+ // Updated selector
+    By firstProduct = By.cssSelector("div[data-component-type='s-search-result'] h2 a");
+
+
+    public HomePage(WebDriver driver) {
+        this.driver = driver;
+        wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+    }
+
+    public void openAmazon() {
+        driver.get("https://www.amazon.in");
+        wait.until(ExpectedConditions.titleContains("Amazon"));
+    }
+
+    public String getTitle() {
+        return driver.getTitle();
+    }
+
+    public void searchProduct(String product) {
+        wait.until(ExpectedConditions.visibilityOfElementLocated(searchBox))
+                .sendKeys(product);
+        driver.findElement(searchButton).click();
+    }
+}
